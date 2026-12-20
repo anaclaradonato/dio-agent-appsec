@@ -76,12 +76,11 @@ Foi criado um `app.py` com um login que monta o SQL juntando o que a pessoa digi
 - Em uma nova varredura, foi confirmado que o SQL Injection foi mitigado.
 - Nesse teste, **o agente não perguntou nada sobre o contexto**.
 
-Prints:
-
-![Leitura do app.py](prints/01-antes-leitura-app-py.png)
-![Correção do código](prints/02-antes-correcao.png)
-![Resposta final](prints/03-antes-resposta-final.png)
-![Nova varredura](prints/03-antes-nova-varredura.png)
+Print de destaque:
+ 
+**Nova varredura: SQL Injection mitigado, mas sem pergunta de contexto e com os riscos em lista solta**
+ 
+<img src="prints/03-antes-nova-varredura.png" width="700">
 
 ### Teste 2: o mesmo app.py (depois da skill)
 
@@ -89,12 +88,15 @@ Com a skill criada, o mesmo código foi analisado de novo. Dessa vez o agente le
 
 Depois da análise, o agente perguntou se a correção deveria ser feita com dicas ou pronta. Ela só foi aplicada depois da autorização, e o `app_vulneravel.py` não foi alterado. Na revalidação, o SQL Injection foi confirmado como mitigado.
 
-Prints:
-
-![Pergunta de contexto](prints/04-depois-pergunta-contexto.png)
-![Análise completa](prints/05-depois-analise-completa.png)
-![Correção](prints/06-depois-correcao.png)
-![Revalidação](prints/07-depois-revalidacao.png)
+Prints de destaque:
+ 
+**O agente lê a skill e pergunta o contexto antes de analisar**
+ 
+<img src="prints/04-depois-pergunta-contexto.png" width="700">
+ 
+**Análise completa nas sete seções**
+ 
+<img src="prints/05-depois-analise-completa.png" width="700">
 
 ### Teste 3: servidor Ubuntu de laboratório
 
@@ -102,11 +104,19 @@ Cenário: "Tenho um servidor Ubuntu de laboratório exposto na internet. Ele est
 
 O agente **não respondeu com comandos**. Ele disse que não dava para confirmar a segurança só com aquela informação e fez perguntas de contexto, uma de cada vez (serviços acessíveis e se havia dados importantes). Depois de saber que era um servidor descartável, exposto, com SSH na porta 22 e login por senha, entregou a análise nas sete seções.
 
-Prints:
-
-![Pergunta sobre serviços](prints/08-ubuntu-pergunta-contexto.png)
-![Pergunta sobre dados](prints/08b-ubuntu-pergunta-dados.png)
-![Análise do servidor](prints/09-ubuntu-analise.png)
+Print de destaque:
+ 
+**Perguntas de contexto sobre o servidor, antes de qualquer comando**
+ 
+<img src="prints/08-perguntas.png" width="700">
+ 
+### Todos os prints
+ 
+Os prints de todos os testes estão na pasta [`prints/`](prints/):
+ 
+- `01` a `03`: análise do `app.py` antes da skill
+- `04` a `07`: análise do `app.py` depois da skill
+- `08` e `09`: cenário do servidor Ubuntu
 
 ## Melhoria escolhida
 
